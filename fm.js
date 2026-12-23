@@ -1,4 +1,4 @@
-// FM office script: doors and seats.
+// FM office script: doors, seats and the music player's panel.
 //
 // DOORS open when anyone walks up to them and close behind the last person.
 // Closed doors never block walking, so if this script fails you can still get in.
@@ -102,6 +102,18 @@ async function backup() {
   setTimeout(backup, POLL);
 }
 
+// the shared music player sits in the bottom left corner and looks after itself (music.html)
+async function openPlayer() {
+  await WA.ui.website.open({
+    url: new URL('music.html', WA.room.mapURL).href,
+    allowApi: true,
+    allowPolicy: 'autoplay; encrypted-media; picture-in-picture',
+    position: { vertical: 'bottom', horizontal: 'left' },
+    size: { width: '48px', height: '48px' },
+    margin: { left: '12px', bottom: '12px' },
+  });
+}
+
 WA.onInit().then(async () => {
   for (const d of DOORS) {
     WA.room.showLayer(`${d.name}-closed`);
@@ -109,6 +121,7 @@ WA.onInit().then(async () => {
     WA.room.hideLayer(`${d.name}-open`);
   }
   WA.player.onPlayerMove(moved);
+  openPlayer().catch((e) => console.warn('FM music: could not open the player', e));   // never takes doors or seats down with it
   backup();
   // Other people open doors too, so you see them walk in and out.
   try {
