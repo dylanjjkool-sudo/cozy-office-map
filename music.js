@@ -2,7 +2,7 @@
 // Shared by the whole room (WA.state.fmMusic): what is queued, playing or paused, and when it started.
 // Personal: volume, "off for me", and silence while you are in a quiet room.
 const QUIET = [[78, 64, 398, 416], [398, 64, 718, 416], [718, 64, 1038, 416], [1038, 64, 1358, 416], [1486, 544, 1888, 928]];          // pixel boxes with no music: the four rooms and the presentation room
-const SOFT = [[878, 1216, 1344, 1536], [1408, 224, 1856, 416]];            // turned down here so calls stay clear: meeting table and loft table
+const SOFT = [[878, 1216, 1344, 1536]];            // turned down here so talking stays clear: the meeting room
 const MAX = 60, KEY = 'fmMusic';
 const $ = (id) => document.getElementById(id);
 const inside = (boxes, p) => boxes.some(([a, b, c, d]) => p.x >= a && p.x < c && p.y >= b && p.y < d);
