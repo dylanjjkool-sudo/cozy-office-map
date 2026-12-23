@@ -172,7 +172,7 @@ function render() {
   $('box').className = `${show}${video ? '' : ' novideo'}`;
   // YouTube asks that its video stays visible (at least 200 x 200) while it plays, so the small view keeps it on screen
   const [w, h] = show === 'full' ? [320, video ? 560 : 360] : show === 'mini' ? [260, video ? 246 : 46] : [48, 48];
-  if (site && size !== `${w}x${h}`) { size = `${w}x${h}`; site.size = { width: `${w}px`, height: `${h}px` }; }
+  if (site && size !== `${w}x${h}`) { size = `${w}x${h}`; site.size.height = `${h}px`; site.size.width = `${w}px`; }   // one at a time: setting both at once makes the width copy the height
   $('pill').title = quiet ? 'Music is off in this room' : !me.on ? 'Music is off for you' : 'Music';
   $('pill').style.opacity = quiet || !me.on ? 0.5 : 1;
   $('now').textContent = c ? c.title : 'Nothing playing';
@@ -215,7 +215,6 @@ WA.onInit().then(async () => {
   try {                                                // turn down while you talk to someone
     WA.player.meetings.onJoin().subscribe((m) => { talking += 1; sync(); m.onLeave().subscribe(() => { talking = Math.max(0, talking - 1); sync(); }); });
   } catch (e) { console.warn('FM music: cannot tell when you are talking', e); }
-  try { WA.ui.actionBar.addButton({ id: 'fm-music', label: 'Music', callback: () => expand(mode !== 'full') }); } catch (e) { console.warn('FM music: no button', e); }
   let prompt = null;
   WA.room.area.onEnter('jukebox').subscribe(() => { prompt = WA.ui.displayActionMessage({ message: 'Press SPACE to pick the music', callback: () => expand(true) }); });
   WA.room.area.onLeave('jukebox').subscribe(() => { if (prompt) prompt.remove(); prompt = null; });
