@@ -105,7 +105,7 @@ async function backup() {
 // the shared music player sits in the bottom left corner and looks after itself (music.html)
 async function openPlayer() {
   await WA.ui.website.open({
-    url: new URL('music.html', WA.room.mapURL).href,
+    url: new URL('music.html?v=5141e158', WA.room.mapURL).href,
     allowApi: true,
     allowPolicy: 'autoplay; encrypted-media; picture-in-picture',
     position: { vertical: 'bottom', horizontal: 'left' },
