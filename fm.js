@@ -65,10 +65,12 @@ async function sit(s) {
   busy = true;
   seated = s;
   try {
-    for (const [ax, ay, bx, by] of s.turns) {
+    // The game only turns you if the step lasts more than one drawn frame. Speed 10 does that down to about
+    // 6 frames a second. Slower computers get a second, much slower try.
+    for (const [speed, ax, ay, bx, by] of [10, 1].flatMap((v) => s.turns.map((t) => [v, ...t]))) {
       if (facing === s.d) break;
       await WA.player.teleport(ax, ay - FEET);
-      const r = await WA.player.moveTo(bx, by, 60);
+      const r = await WA.player.moveTo(bx, by, speed);
       if (r && r.cancelled) return;                    // you pressed a key: leave you alone
       await WA.player.teleport(s.x, s.y);
       await pause(250);                                // time for the game to report the new direction
